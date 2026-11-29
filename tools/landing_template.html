@@ -208,15 +208,14 @@ img{display:block;max-width:100%}
 var service=document.body.dataset.service||'general';
 var layer=window.dataLayer=window.dataLayer||[];
 var params=new URLSearchParams(window.location.search);
-function trackingFields(){return {service:service,position:'',page_path:window.location.pathname,utm_source:params.get('utm_source')||'',utm_medium:params.get('utm_medium')||'',utm_campaign:params.get('utm_campaign')||'',utm_content:params.get('utm_content')||'',utm_term:params.get('utm_term')||'',gclid:params.get('gclid')||''};}
+function trackingFields(){return {service:service,position:'',page_path:window.location.pathname,utm_source:params.get('utm_source')||'',utm_medium:params.get('utm_medium')||'',utm_campaign:params.get('utm_campaign')||'',utm_content:params.get('utm_content')||'',utm_term:params.get('utm_term')||'',gclid:params.get('gclid')||'',campaign_intent:params.get('intent')||service};}
 document.addEventListener('click',function(event){var link=event.target.closest('a[data-contact]');if(!link)return;var method=link.dataset.contact;var position=link.dataset.position||'hero';var fields=trackingFields();fields.event=method==='phone'?'click_call':'click_whatsapp';fields.contact_method=method;fields.position=position;fields.contact_placement=position;layer.push(fields);});
 var dialog=document.getElementById('contact-dialog');
 document.querySelectorAll('[data-close-contact]').forEach(function(button){button.addEventListener('click',function(){if(dialog.open)dialog.close();});});
 dialog.addEventListener('click',function(event){if(event.target===dialog)dialog.close();});
-var preview=params.get('popup')==='1',seen=false;
-try{seen=!preview&&sessionStorage.getItem('aledini-contact-popup-seen')==='1';}catch(error){}
-function showContactDialog(){if(seen||dialog.open)return false;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');seen=true;if(!preview){try{sessionStorage.setItem('aledini-contact-popup-seen','1');}catch(error){}}var fields=trackingFields();fields.event='welcome_popup_view';fields.position='popup';fields.contact_placement='popup';layer.push(fields);return true;}
-if(preview||!seen)showContactDialog();
+var preview=params.get('popup')==='1';
+function showContactDialog(){if(dialog.open)return false;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');var fields=trackingFields();fields.event='welcome_popup_view';fields.position='popup';fields.contact_placement='popup';layer.push(fields);return true;}
+if(preview)showContactDialog();
 })();
 </script>
 </body>

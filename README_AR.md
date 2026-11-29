@@ -10,7 +10,7 @@
 
 ## التصميم والمراجعة
 - تصميم موحّد جديد يعتمد على واجهة متجاوبة وبطاقات خدمات برسائل واتساب مخصصة.
-- نافذة التواصل تظهر مرة واحدة في الجلسة، مع الاتصال أولًا ثم واتساب.
+- لا تظهر نافذة التواصل تلقائيًا؛ يمكن معاينتها يدويًا بإضافة `?popup=1` للرابط.
 - أحداث التفاعل: `click_call` و`click_whatsapp` وتتضمن `service` و`position`.
 - رابط الخريطة المعتمد في الإعدادات: https://share.google/wMPubnTMSV2CPrDpF
 - التذييل يتضمن سياسة الخصوصية وشروط الاستخدام والتنبيه القانوني التعريفي.
@@ -23,7 +23,7 @@
 | الخدمة | Final URL |
 |---|---|
 | عامة | https://adslanding-law.vercel.app/ |
-| تجارية | https://adslanding-law.vercel.app/commercial.html |
+| تجارية | https://adslanding-law.vercel.app/documentation.html?intent=commercial |
 | الشركات والحوكمة | https://adslanding-law.vercel.app/companies.html |
 | منازعات الشركاء | https://adslanding-law.vercel.app/partnership.html |
 | القضايا العمالية | https://adslanding-law.vercel.app/labor.html |
@@ -33,9 +33,9 @@
 | القضايا الجنائية | https://adslanding-law.vercel.app/criminal.html |
 | التنفيذ وتحصيل الحقوق | https://adslanding-law.vercel.app/execution.html |
 | الاستشارات القانونية | https://adslanding-law.vercel.app/consultation.html |
-| التوثيق — موثق معتمد من وزارة العدل | https://adslanding-law.vercel.app/documentation.html |
+| القضايا التجارية والتوثيق — الصفحة المشتركة | https://adslanding-law.vercel.app/documentation.html?intent=documentation |
 
-تبقى روابط الاستعلام القديمة مثل `/?service=criminal` و`/?service=family` مدعومة عبر `vercel.json`. الرابط العام `/` لم يتغير.
+تبقى روابط الاستعلام القديمة مثل `/?service=criminal` و`/?service=family` مدعومة عبر `vercel.json`. يُحوّل `/commercial.html` إلى الصفحة المشتركة، مع وسم نية الحملة في `intent`. الرابط العام `/` لم يتغير.
 
 ## البناء محليًا
 يتطلب Python 3:
@@ -45,7 +45,7 @@ python3 tools/build_landing_pages.py
 يفحص المولّد حد 30 حرفًا للعناوين و90 حرفًا للأوصاف، ثم ينشئ الصفحات الثابتة و`vercel.json` و`google-ads-assets.html`. ملفات HTML جاهزة للنشر على Vercel دون خطوة بناء في الاستضافة.
 
 ## القياس
-تستخدم الصفحات حاوية GTM الحالية `GTM-KKHH6SBP`، وتسجل `contact_click` مع الخدمة وطريقة التواصل ومكان الزر ومعلمات UTM وgclid. النقر لا يثبت إجراء مكالمة أو إرسال رسالة. يجب اختبار الوسوم والتحويلات عبر GTM/Tag Assistant قبل الاعتماد على بيانات الأداء.
+تستخدم الصفحات حاوية GTM الحالية `GTM-KKHH6SBP`، وتسجل `click_call` و`click_whatsapp` مع الخدمة وطريقة التواصل ومكان الزر ومعلمات UTM وgclid، كما تسجل `campaign_intent` لتمييز مجموعتي القضايا التجارية والتوثيق على الصفحة المشتركة. النقر لا يثبت إجراء مكالمة أو إرسال رسالة. يجب اختبار الوسوم والتحويلات عبر GTM/Tag Assistant قبل الاعتماد على بيانات الأداء.
 
 ## أمور تتطلب تأكيدًا قبل إطلاق الحملات
 - القضايا العمالية كانت موثقة كخدمة متوقفة؛ الصفحة جاهزة تقنيًا لكنها موسومة بانتظار التأكيد ولا تُفعّل حملتها قبل تأكيد توفر الخدمة.
@@ -55,4 +55,4 @@ python3 tools/build_landing_pages.py
 - صفحات الحملات تستخدم `noindex, nofollow` عن قصد؛ لا يوجد sitemap في هذه النسخة.
 
 ## نطاق التغيير
-لم تُنشأ أو تُعدّل حملات Google Ads أو إعدادات GTM أو إعدادات Vercel. سيجري النشر تلقائيًا إذا كان Vercel مرتبطًا بفرع `main`.
+لم تُنشأ أو تُعدّل حملات Google Ads أو إعدادات GTM أو إعدادات Vercel. التغييرات على الملفات المحلية فقط؛ سيجري النشر تلقائيًا عند دفعها إلى فرع `main` إذا كان Vercel مرتبطًا به.

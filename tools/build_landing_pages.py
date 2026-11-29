@@ -152,7 +152,7 @@ def make_routes() -> dict:
             "source": "/assets/" + asset,
             "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}],
         })
-    return {"routes": routes, "headers": asset_headers}
+    return {"routes": routes, "redirects": [{"source": "/commercial.html", "destination": "/documentation.html?intent=commercial", "permanent": True}], "headers": asset_headers}
 
 
 def validate() -> None:
@@ -190,6 +190,8 @@ def render_ad_assets() -> str:
         headlines = "".join('<li><span class="asset-text">' + e(x) + '</span><span class="count"></span></li>' for x in p["headlines"])
         descriptions = "".join('<li><span class="asset-text">' + e(x) + '</span><span class="count"></span></li>' for x in p["ad_descriptions"])
         url = BASE_URL + ("/" if key == "general" else "/" + p["file"])
+        if key in ("commercial", "documentation"):
+            url += "?intent=" + key
         buttons = ('<button class="btn btn-copy" type="button" disabled title="' + e(p.get("status_note", "أكد توفر الخدمة قبل النشر.")) + '">بانتظار التأكيد</button>'
                    if paused else '<button class="btn btn-copy" type="button" data-copy="' + e(key) + '">نسخ المجموعة</button>')
         status_cls = "hold" if paused else "ready"
@@ -250,8 +252,15 @@ try{await navigator.clipboard.writeText(payload);var old=btn.textContent;btn.tex
 
 def main() -> None:
     validate()
+    generated_files = set()
     for key in ORDER:
         page = SERVICES[key]
+        # The commercial and documentation campaigns intentionally share one combined page, rendered from documentation data.
+        if key == "commercial":
+            continue
+        if page["file"] in generated_files:
+            continue
+        generated_files.add(page["file"])
         out = ROOT / page["file"]
         out.write_text(render_page(key, page), encoding="utf-8")
         print(f"generated {page['file']}")
