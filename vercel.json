@@ -9,7 +9,7 @@
           "value": "commercial"
         }
       ],
-      "dest": "/documentation.html"
+      "dest": "/commercial.html"
     },
     {
       "src": "^/$",
@@ -124,13 +124,6 @@
     {
       "src": "^/$",
       "dest": "/index.html"
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/commercial.html",
-      "destination": "/documentation.html?intent=commercial",
-      "permanent": true
     }
   ],
   "headers": [
